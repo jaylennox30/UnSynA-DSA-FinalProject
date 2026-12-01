@@ -1,77 +1,81 @@
 
 import javax.swing.SwingUtilities;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
-import model.Student;
-import model.Administrator;
 import model.Facility;
 import model.FacilityType;
 import model.Reservation;
-import model.ReservationStatus;
+import model.Student;
 
 import service.ReservationManager;
 import ui.MainFrame;
-
-import java.time.LocalDate;
-import java.time.LocalTime;
+import ui.Theme;
 
 public class CampuSport {
 
     public static void main(String[] args) {
 
+        // APPLY MAROON AND YELLOW THEME
+        Theme.apply();
+
         ReservationManager manager =
-            new ReservationManager(100);
+                new ReservationManager(100);
 
-        // Sample students
+        // SAMPLE STUDENTS
         manager.addStudent(
-            new Student("2024-001", "Juan Dela Cruz")
-        );
-
-        manager.addStudent(
-            new Student("2024-002", "Maria Santos")
-        );
+                new Student("S001", "Jay Lennox Ricaplaza"));
 
         manager.addStudent(
-            new Student("2024-003", "Pedro Reyes")
-        );
+                new Student("S002", "Jan Casper Bombales"));
 
-        // Sample facilities
+        manager.addStudent(
+                new Student("S003", "Jeromn Elli Batumbakal"));
+
+        manager.addStudent(
+                new Student("S004", "Jan Reyven AbdulJabar"));
+
+         manager.addStudent(
+                new Student("S005", "Ej Salamalaycum"));
+                
+
+        // SAMPLE FACILITIES
         manager.addFacility(
-            new Facility(
-                "F001", "Basketball Court",
-                FacilityType.BASKETBALL
-            )
-        );
+                new Facility("F001", "Basketball Court",
+                        FacilityType.BASKETBALL));
 
         manager.addFacility(
-            new Facility(
-                "F002", "Volleyball Court",
-                FacilityType.VOLLEYBALL
-            )
-        );
+                new Facility("F002", "Volleyball Court",
+                        FacilityType.VOLLEYBALL));
 
         manager.addFacility(
-            new Facility(
-                "F003", "Badminton Court",
-                FacilityType.BADMINTON
-            )
-        );
+                new Facility("F003", "Badminton Court",
+                        FacilityType.BADMINTON));
+        manager.addFacility(
+                new Facility("F004", "Baseball Court",
+                        FacilityType.BASEBALL));
+        manager.addFacility(
+                new Facility("F005", "Pickleball Court",
+                        FacilityType.PICKLEBALL));
 
-        // Sample reservation
+        // SAMPLE RESERVATION
         Reservation sample = new Reservation(
-            "R001",
-            "2024-001",
-            "F001",
-            LocalDate.now().plusDays(1),
-            LocalTime.of(8, 0),
-            LocalTime.of(10, 0)
+                "R001",
+                "S001",
+                "F001",
+                LocalDate.now().plusDays(1),
+                LocalTime.of(8, 0),
+                LocalTime.of(10, 0)
         );
 
         manager.addReservation(sample);
-        sample.setStatus(ReservationStatus.APPROVED);
 
-        // Launch application
+        // OPEN APPLICATION
         SwingUtilities.invokeLater(() -> {
-            new MainFrame(manager).setVisible(true);
+
+            MainFrame frame = new MainFrame(manager);
+
+            frame.setVisible(true);
         });
     }
 }
