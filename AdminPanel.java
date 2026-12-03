@@ -8,7 +8,7 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
-public class AdminPanel extends JPanel {
+public class AdminPanel extends JPanel {v
 
     private ReservationManager manager;
 
