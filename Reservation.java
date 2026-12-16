@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 public class Reservation {
-    private final String reservationId;
+     final String reservationId;
     private final String studentId;
     private final String facilityId;
     private LocalDate date;
