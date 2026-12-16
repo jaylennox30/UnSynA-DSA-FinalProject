@@ -4,7 +4,7 @@ package ui;
 import model.*;
 import service.ReservationManager;
 
- javax.swing.*;
+import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
