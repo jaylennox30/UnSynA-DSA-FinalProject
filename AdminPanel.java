@@ -40,7 +40,7 @@ public class AdminPanel extends JPanel {v
         header.add(title);
         header.add(subtitle);
 
-        add(header, BorderLayout.NORTH);
+        add(header, BoarderLayout.NORTH);
 
         // MAIN CONTENT
         JPanel content = new JPanel(new BorderLayout(10, 15));
