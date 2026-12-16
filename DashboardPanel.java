@@ -1,4 +1,12 @@
+package ui;
 
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+
+import model.Reservation;
+import model.ReservationStatus;
+import service.ReservationManager;
 
 
 public class DashboardPanel extends JPanel {
