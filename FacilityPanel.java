@@ -22,7 +22,7 @@ public class FacilityPanel extends JPanel {
 
         setLayout(new BorderLayout(10, 10));
         setBackground(new Color(245, 247, 250));
-
+        
         // HEADER
         JLabel title = new JLabel("Facility Management");
         title.setFont(new Font("Arial", Font.BOLD, 25));
